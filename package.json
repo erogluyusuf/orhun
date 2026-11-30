@@ -1,0 +1,356 @@
+{
+  "name": "orhun",
+  "displayName": "Orhun",
+  "description": "Cloud live-editing, commit time-travel diff, PR merge/review, CI/CD watcher, and repository integration for git.globipedi.com",
+  "version": "0.8.3",
+  "publisher": "erogluyusuf",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:orhun.reposView",
+    "onUri",
+    "onFileSystem:orhun-remote"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "orhun-sidebar",
+          "title": "Orhun",
+          "icon": "media/orhun-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "orhun-sidebar": [
+        {
+          "id": "orhun.reposView",
+          "name": "%views.repos.name%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "orhun.reposView",
+        "contents": "%viewsWelcome.contents%"
+      }
+    ],
+    "commands": [
+      {
+        "command": "orhun.oauthLogin",
+        "title": "%cmd.oauthLogin%",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "orhun.login",
+        "title": "%cmd.login%",
+        "icon": "$(key)"
+      },
+      {
+        "command": "orhun.logout",
+        "title": "%cmd.logout%",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "orhun.refresh",
+        "title": "%cmd.refresh%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "orhun.openSettings",
+        "title": "%cmd.openSettings%",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "orhun.cloneRepo",
+        "title": "%cmd.cloneRepo%",
+        "icon": "$(repo-clone)"
+      },
+      {
+        "command": "orhun.openInBrowser",
+        "title": "%cmd.openInBrowser%",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "orhun.copyCloneUrl",
+        "title": "%cmd.copyCloneUrl%",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "orhun.createRepo",
+        "title": "%cmd.createRepo%",
+        "icon": "$(add)"
+      },
+      {
+        "command": "orhun.publishWorkspace",
+        "title": "%cmd.publishWorkspace%",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "orhun.searchRepos",
+        "title": "%cmd.searchRepos%",
+        "icon": "$(search)"
+      },
+      {
+        "command": "orhun.createIssue",
+        "title": "%cmd.createIssue%",
+        "icon": "$(issues)"
+      },
+      {
+        "command": "orhun.createPullRequest",
+        "title": "%cmd.createPullRequest%",
+        "icon": "$(git-pull-request)"
+      },
+      {
+        "command": "orhun.mergePullRequest",
+        "title": "%cmd.mergePullRequest%",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "orhun.closePullRequest",
+        "title": "%cmd.closePullRequest%",
+        "icon": "$(close)"
+      },
+      {
+        "command": "orhun.createRemoteBranch",
+        "title": "%cmd.createRemoteBranch%",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "orhun.createGist",
+        "title": "%cmd.createGist%",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "orhun.focusSingleRepo",
+        "title": "%cmd.focusSingleRepo%",
+        "icon": "$(pin)"
+      },
+      {
+        "command": "orhun.clearFocusedRepo",
+        "title": "%cmd.clearFocusedRepo%",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "orhun.createRemoteFile",
+        "title": "%cmd.createRemoteFile%",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "orhun.deleteRemoteFile",
+        "title": "%cmd.deleteRemoteFile%",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "orhun.searchRepos",
+          "when": "view == orhun.reposView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "orhun.focusSingleRepo",
+          "when": "view == orhun.reposView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "orhun.clearFocusedRepo",
+          "when": "view == orhun.reposView && orhun.hasFocusedRepo",
+          "group": "navigation@3"
+        },
+        {
+          "command": "orhun.createRepo",
+          "when": "view == orhun.reposView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "orhun.publishWorkspace",
+          "when": "view == orhun.reposView",
+          "group": "navigation@5"
+        },
+        {
+          "command": "orhun.refresh",
+          "when": "view == orhun.reposView",
+          "group": "navigation@6"
+        },
+        {
+          "command": "orhun.openSettings",
+          "when": "view == orhun.reposView",
+          "group": "navigation@7"
+        },
+        {
+          "command": "orhun.logout",
+          "when": "view == orhun.reposView",
+          "group": "navigation@8"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "orhun.focusSingleRepo",
+          "when": "view == orhun.reposView && viewItem == repo",
+          "group": "inline@1"
+        },
+        {
+          "command": "orhun.cloneRepo",
+          "when": "view == orhun.reposView && viewItem == repo",
+          "group": "inline@2"
+        },
+        {
+          "command": "orhun.openInBrowser",
+          "when": "view == orhun.reposView && (viewItem == repo || viewItem == linkItem || viewItem == branchItem || viewItem == prItem || viewItem == commitItem)",
+          "group": "inline@3"
+        },
+        {
+          "command": "orhun.createRemoteBranch",
+          "when": "view == orhun.reposView && viewItem == categoryBranches",
+          "group": "inline@1"
+        },
+        {
+          "command": "orhun.createPullRequest",
+          "when": "view == orhun.reposView && viewItem == categoryPulls",
+          "group": "inline@1"
+        },
+        {
+          "command": "orhun.mergePullRequest",
+          "when": "view == orhun.reposView && viewItem == prItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "orhun.closePullRequest",
+          "when": "view == orhun.reposView && viewItem == prItem",
+          "group": "inline@2"
+        },
+        {
+          "command": "orhun.createRemoteFile",
+          "when": "view == orhun.reposView && (viewItem == branchItem || viewItem == remoteDir)",
+          "group": "inline@1"
+        },
+        {
+          "command": "orhun.deleteRemoteFile",
+          "when": "view == orhun.reposView && viewItem == remoteFile",
+          "group": "inline@1"
+        },
+        {
+          "command": "orhun.copyCloneUrl",
+          "when": "view == orhun.reposView && viewItem == repo",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "orhun.createIssue",
+          "when": "view == orhun.reposView && viewItem == repo",
+          "group": "1_actions@2"
+        },
+        {
+          "command": "orhun.createPullRequest",
+          "when": "view == orhun.reposView && viewItem == repo",
+          "group": "1_actions@3"
+        },
+        {
+          "command": "orhun.createRemoteBranch",
+          "when": "view == orhun.reposView && viewItem == repo",
+          "group": "1_actions@4"
+        },
+        {
+          "command": "orhun.mergePullRequest",
+          "when": "view == orhun.reposView && viewItem == prItem",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "orhun.closePullRequest",
+          "when": "view == orhun.reposView && viewItem == prItem",
+          "group": "1_actions@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "orhun.createGist",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Orhun",
+      "properties": {
+        "orhun.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "tr",
+            "en"
+          ],
+          "enumDescriptions": [
+            "Automatic (VSCodium language)",
+            "Türkçe",
+            "English"
+          ],
+          "default": "auto",
+          "description": "%cfg.language%"
+        },
+        "orhun.serverUrl": {
+          "type": "string",
+          "default": "https://git.globipedi.com",
+          "description": "%cfg.serverUrl%"
+        },
+        "orhun.focusedRepo": {
+          "type": "string",
+          "default": "",
+          "description": "%cfg.focusedRepo%"
+        },
+        "orhun.oauthClientId": {
+          "type": "string",
+          "default": "ed5cbf30-4835-487f-971b-32b004aff5b9",
+          "description": "%cfg.oauthClientId%"
+        },
+        "orhun.oauthClientSecret": {
+          "type": "string",
+          "default": "",
+          "description": "%cfg.oauthClientSecret%"
+        },
+        "orhun.defaultCloneDir": {
+          "type": "string",
+          "default": "",
+          "description": "%cfg.defaultCloneDir%"
+        },
+        "orhun.configureGitAuth": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.configureGitAuth%"
+        },
+        "orhun.askCommitMessageOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.askCommitMessageOnSave%"
+        },
+        "orhun.pollIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "description": "%cfg.pollIntervalSeconds%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  },
+  "icon": "media/orhun-icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://git.globipedi.com/erogluyusuf/orhun"
+  }
+}
