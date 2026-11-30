@@ -352,5 +352,6 @@
   "repository": {
     "type": "git",
     "url": "https://git.globipedi.com/erogluyusuf/orhun"
-  }
+  },
+  "license": "MIT"
 }
