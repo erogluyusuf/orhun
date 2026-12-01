@@ -2,7 +2,7 @@
   "name": "orhun",
   "displayName": "Orhun",
   "description": "Cloud live-editing, commit time-travel diff, PR merge/review, CI/CD watcher, and repository integration for git.globipedi.com",
-  "version": "0.8.5",
+  "version": "0.8.6",
   "publisher": "erogluyusuf",
   "engines": {
     "vscode": "^1.85.0"

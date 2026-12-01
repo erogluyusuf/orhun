@@ -9,12 +9,23 @@ interface ParsedRemoteUri {
   filePath: string;
 }
 
+function encodeBranchRef(branch: string): string {
+  return Buffer.from(branch, 'utf8').toString('base64url');
+}
+
+function decodeBranchRef(encoded: string): string {
+  try {
+    return Buffer.from(encoded, 'base64url').toString('utf8');
+  } catch {
+    return decodeURIComponent(encoded);
+  }
+}
+
 export function buildRemoteUri(repoFull: string, branch: string, filePath: string, query?: string): vscode.Uri {
   const cleanPath = filePath.replace(/^\/+/, '');
-  const safeBranch = encodeURIComponent(encodeURIComponent(branch));
   return vscode.Uri.from({
     scheme: 'orhun-remote',
-    path: `/${repoFull}/${safeBranch}/${cleanPath}`,
+    path: `/${repoFull}/${encodeBranchRef(branch)}/${cleanPath}`,
     ...(query ? { query } : {})
   });
 }
@@ -29,7 +40,7 @@ export function parseRemoteUri(uri: vscode.Uri): ParsedRemoteUri | null {
   return {
     owner,
     repo,
-    branch: decodeURIComponent(encodedBranch),
+    branch: decodeBranchRef(encodedBranch),
     filePath: fileParts.join('/')
   };
 }
