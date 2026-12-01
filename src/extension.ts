@@ -982,8 +982,6 @@ export function activate(context: vscode.ExtensionContext) {
           L.noThanks
         );
         if (choice === L.focusCloudEdit) {
-          const config = vscode.workspace.getConfiguration('orhun');
-          await config.update('focusedRepo', created.full_name, vscode.ConfigurationTarget.Global);
           provider.refresh();
         } else if (choice === L.yesClone) {
           await cloneRepository(context, created);
