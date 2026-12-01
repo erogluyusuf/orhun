@@ -1,3 +1,4 @@
+import { buildRemoteUri } from './remoteFs';
 import * as vscode from 'vscode';
 import * as path from 'path';
 import {
@@ -120,12 +121,8 @@ export class CommitDiffFileTreeItem extends vscode.TreeItem {
     this.contextValue = 'commitDiffFile';
 
     const parentSha = commitItem.parents?.[0]?.sha || `${commitItem.sha}~1`;
-    const leftUri = vscode.Uri.parse(
-      `orhun-remote:///${repo.full_name}/${encodeURIComponent(parentSha)}/${filename}?diff-fallback`
-    );
-    const rightUri = vscode.Uri.parse(
-      `orhun-remote:///${repo.full_name}/${encodeURIComponent(commitItem.sha)}/${filename}?diff-fallback`
-    );
+    const leftUri = buildRemoteUri(repo.full_name, parentSha, filename, 'diff-fallback');
+    const rightUri = buildRemoteUri(repo.full_name, commitItem.sha, filename, 'diff-fallback');
 
     this.command = {
       command: 'vscode.diff',
@@ -177,12 +174,8 @@ export class PrDiffFileTreeItem extends vscode.TreeItem {
 
     const baseRef = encodeURIComponent(pr.base?.ref || pr.base?.sha || 'main');
     const headRef = encodeURIComponent(pr.head?.ref || pr.head?.sha || 'main');
-    const baseUri = vscode.Uri.parse(
-      `orhun-remote:///${repo.full_name}/${baseRef}/${file.filename}?diff-fallback`
-    );
-    const headUri = vscode.Uri.parse(
-      `orhun-remote:///${repo.full_name}/${headRef}/${file.filename}?diff-fallback`
-    );
+    const baseUri = buildRemoteUri(repo.full_name, pr.base?.ref || pr.base?.sha || 'main', file.filename, 'diff-fallback');
+    const headUri = buildRemoteUri(repo.full_name, pr.head?.ref || pr.head?.sha || 'main', file.filename, 'diff-fallback');
 
     this.command = {
       command: 'vscode.diff',
@@ -204,9 +197,7 @@ export class RemoteDirTreeItem extends vscode.TreeItem {
   ) {
     super(entry.name, vscode.TreeItemCollapsibleState.Collapsed);
     this.iconPath = vscode.ThemeIcon.Folder;
-    this.resourceUri = vscode.Uri.parse(
-      `orhun-remote:///${repo.full_name}/${encodeURIComponent(branchName)}/${entry.path}`
-    );
+    this.resourceUri = buildRemoteUri(repo.full_name, branchName, entry.path);
     this.contextValue = 'remoteDir';
   }
 }
@@ -221,9 +212,7 @@ export class RemoteFileTreeItem extends vscode.TreeItem {
   ) {
     super(entry.name, vscode.TreeItemCollapsibleState.None);
     this.iconPath = vscode.ThemeIcon.File;
-    this.fileUri = vscode.Uri.parse(
-      `orhun-remote:///${repo.full_name}/${encodeURIComponent(branchName)}/${entry.path}`
-    );
+    this.fileUri = buildRemoteUri(repo.full_name, branchName, entry.path);
     this.resourceUri = this.fileUri;
     this.contextValue = 'remoteFile';
     this.command = {

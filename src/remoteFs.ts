@@ -9,6 +9,16 @@ interface ParsedRemoteUri {
   filePath: string;
 }
 
+export function buildRemoteUri(repoFull: string, branch: string, filePath: string, query?: string): vscode.Uri {
+  const cleanPath = filePath.replace(/^\/+/, '');
+  const safeBranch = encodeURIComponent(encodeURIComponent(branch));
+  return vscode.Uri.from({
+    scheme: 'orhun-remote',
+    path: `/${repoFull}/${safeBranch}/${cleanPath}`,
+    ...(query ? { query } : {})
+  });
+}
+
 export function parseRemoteUri(uri: vscode.Uri): ParsedRemoteUri | null {
   // Format: orhun-remote:///{owner}/{repo}/{encodedBranch}/{filePath...}
   const parts = uri.path.replace(/^\/+/, '').split('/');

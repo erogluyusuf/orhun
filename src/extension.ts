@@ -16,7 +16,7 @@ import {
   REFRESH_TOKEN_SECRET_KEY,
   TOKEN_SECRET_KEY
 } from './api';
-import { OrhunRemoteFileSystem } from './remoteFs';
+import { OrhunRemoteFileSystem, buildRemoteUri } from './remoteFs';
 import {
   BranchTreeItem,
   CategoryTreeItem,
@@ -775,9 +775,7 @@ export function activate(context: vscode.ExtensionContext) {
         return;
       }
 
-      const fileUri = vscode.Uri.parse(
-        `orhun-remote:///${repoFull}/${encodeURIComponent(branch)}/${relPath.trim().replace(/^\/+/, '')}`
-      );
+      const fileUri = buildRemoteUri(repoFull, branch, relPath.trim());
       const bytes = Buffer.from(tplPick.content, 'utf8');
       await remoteFs.writeFile(fileUri, bytes, { create: true, overwrite: false });
       await vscode.commands.executeCommand('vscode.open', fileUri);
