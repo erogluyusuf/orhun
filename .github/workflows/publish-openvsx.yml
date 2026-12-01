@@ -20,4 +20,4 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npm run compile
-      - run: npx ovsx publish
+      - run: npx ovsx publish --baseContentUrl https://raw.githubusercontent.com/erogluyusuf/orhun/master --baseImagesUrl https://raw.githubusercontent.com/erogluyusuf/orhun/master
