@@ -1,6 +1,10 @@
 # Change Log
 
+## 0.8.4
+
+- Updated default OAuth2 Client ID for `git.globipedi.com` and removed unused `oauthClientSecret` configuration setting.
+- Aligned activity bar icon with `media/orhun-icon.png` and expanded bilingual (`TR` / `EN`) `README.md`.
+
 ## 0.8.3
 
-- Added bilingual (`TR` / `EN`) `README.md` with logo header, feature overview, settings reference, and usage guide.
-- Configured extension icon (`media/`) in `package.json` and packaged `orhun-0.8.3.vsix`.
+- Initial Open VSX release with bilingual documentation, MIT license, and extension icon.
