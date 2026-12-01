@@ -307,7 +307,7 @@
         },
         "orhun.oauthClientId": {
           "type": "string",
-          "default": "ed5cbf30-4835-487f-971b-32b004aff5b9",
+          "default": "389c5b7d-6e50-4c0c-a18b-89465289c1e5",
           "description": "%cfg.oauthClientId%"
         },
         "orhun.oauthClientSecret": {
